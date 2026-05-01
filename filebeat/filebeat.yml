@@ -1,0 +1,35 @@
+filebeat.inputs:
+
+# We will use system module (NOT filestream input)
+# So we disable manual inputs completely
+- type: filestream
+  enabled: false
+  paths:
+    - /var/log/*.log
+
+# ================== MODULES ==================
+filebeat.config.modules:
+  path: ${path.config}/modules.d/*.yml
+  reload.enabled: false
+
+# ================== SYSTEM SETUP ==================
+setup.template.settings:
+  index.number_of_shards: 1
+
+setup.kibana:
+  host: "localhost:5601"
+
+# ================== OUTPUT ==================
+#output.elasticsearch:
+ # hosts: ["http://localhost:9200"]
+
+# ================== PROCESSORS ==================
+processors:
+  - add_host_metadata:
+      when.not.contains.tags: forwarded
+  - add_cloud_metadata: ~
+
+
+# Add elasticsearch output:
+output.elasticsearch:
+  hosts: ["http://localhost:9200"]

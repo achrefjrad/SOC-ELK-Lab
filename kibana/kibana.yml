@@ -1,0 +1,23 @@
+# =================== SERVER ===================
+server.port: 5601
+server.host: "0.0.0.0"
+
+# ================= ELASTICSEARCH =================
+elasticsearch.hosts: ["http://localhost:9200"]
+
+# =================== LOGGING ===================
+logging:
+  appenders:
+    file:
+      type: file
+      fileName: /var/log/kibana/kibana.log
+      layout:
+        type: json
+  root:
+    appenders:
+      - default
+      - file  
+
+# =================== PID ===================
+pid.file: /run/kibana/kibana.pid
+xpack.encryptedSavedObjects.encryptionKey: "my_super_secret_key_for_soc_lab_123456789"
